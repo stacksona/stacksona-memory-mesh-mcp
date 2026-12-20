@@ -50,7 +50,7 @@ The [memory skill](skills/memory-mesh/SKILL.md) defines scope, deduplication, re
 
 ## Optional session guidance
 
-See [automatic memory controls](docs/automatic-memory.md). Hooks provide local session instructions; the agent calls its existing authorized tools. No transcript upload, daemon, API key, additional model or background capture. Hooks are not a guarantee of tool use and are disabled by default.
+See [automatic memory controls](docs/automatic-memory.md). Hooks provide local session instructions; the agent calls its existing authorized tools. No transcript upload, daemon, API key, additional model or background capture. Trusted lifecycle hooks request relevant recall by default; disable it with MEMORY_MESH_RECALL=0 or pause both behaviors with MEMORY_MESH_PAUSE=1. Automatic capture is off unless you explicitly opt in. Hooks are not a guarantee of tool use.
 
 ## Disconnect and uninstall
 

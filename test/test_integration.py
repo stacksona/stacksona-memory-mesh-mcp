@@ -30,7 +30,8 @@ class Tests(unittest.TestCase):
  def test_hook_safety(self):
   for v in ['claude','codex-local']:
    raw=json.dumps({'hook_event_name':'SessionStart','source':'compact','cwd':'/tmp/work/project','transcript_path':'/private/NEVER_READ','secret':'DO_NOT_EMIT'})
-   self.assertEqual(self.run_hook(v,raw),'')
+   self.assertIn('No automatic capture',self.run_hook(v,raw))
+   self.assertEqual(self.run_hook(v,raw,MEMORY_MESH_RECALL='0'),'')
    self.assertEqual(self.run_hook(v,raw,MEMORY_MESH_RECALL='1',MEMORY_MESH_PAUSE='1'),'')
    self.assertEqual(self.run_hook(v,raw,MEMORY_MESH_CAPTURE='1',MEMORY_MESH_EXCLUDE='/tmp/work'),'')
    self.assertEqual(self.run_hook(v,'not json',MEMORY_MESH_CAPTURE='1'),'')
