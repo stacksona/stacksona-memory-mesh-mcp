@@ -1,0 +1,17 @@
+name: Integration checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s test -v
+      - name: Validate registry manifest
+        run: |
+          curl -fsSL https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json -o /tmp/server.schema.json
+          python3 -m pip install 'jsonschema==4.25.1'
+          python3 -c 'import json,jsonschema;jsonschema.validate(json.load(open("server.json")),json.load(open("/tmp/server.schema.json")))'
