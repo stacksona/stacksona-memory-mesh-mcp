@@ -37,6 +37,8 @@ codex plugin add stacksona-memory@stacksona
 ```
 This variant includes the skill and remote MCP without hooks. In supported Codex desktop installations, choose **stacksona-memory-local** instead for optional lifecycle guidance and review/trust the hook. Do not install both. For ChatGPT plugin submission use only `plugins/codex`; it contains no lifecycle hooks.
 
+[Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22stacksona-memory%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmemory.stacksona.com%2Fmcp%22%7D) (supported desktop clients; review the server before authorizing).
+
 ## First memory
 
 1. Ask: "Connect to Memory Mesh and discover my personal workspace."
