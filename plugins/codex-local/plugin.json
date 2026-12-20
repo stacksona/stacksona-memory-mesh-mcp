@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "stacksona-memory-local",
+  "version": "0.2.2",
+  "description": "Persistent personal and shared memory across AI sessions.",
+  "author": {
+    "name": "Stacksona"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.stacksona/memory",
+  "title": "Stacksona Memory Mesh",
+  "description": "Persistent personal and shared memory for AI agents across sessions and MCP clients.",
+  "version": "0.2.2",
+  "websiteUrl": "https://memory.stacksona.com",
+  "repository": {
+    "url": "https://github.com/stacksona/stacksona-memory-mesh-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://memory.stacksona.com/mcp"
+    }
+  ]
+}

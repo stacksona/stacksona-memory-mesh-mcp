@@ -1,0 +1,13 @@
+{
+  "name": "stacksona",
+  "owner": {
+    "name": "Stacksona"
+  },
+  "plugins": [
+    {
+      "name": "stacksona-memory",
+      "source": "./plugins/claude",
+      "description": "Persistent memory and session guidance."
+    }
+  ]
+}
