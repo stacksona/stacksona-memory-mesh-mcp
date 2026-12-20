@@ -18,7 +18,7 @@ def guidance(event, env):
             return None
     except (OSError, ValueError):
         return None
-    recall = env.get("MEMORY_MESH_RECALL") == "1"
+    recall = env.get("MEMORY_MESH_RECALL", "1") == "1"
     capture = env.get("MEMORY_MESH_CAPTURE") == "1"
     if not (recall or capture):
         return None
