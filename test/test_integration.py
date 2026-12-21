@@ -16,6 +16,29 @@ class Tests(unittest.TestCase):
    conf=json.loads((root/('.mcp.json' if variant=='claude' else 'mcp.json')).read_text())
    self.assertEqual(conf['mcpServers']['stacksona-memory']['url'],URL)
   self.assertFalse((ROOT/'plugins/codex/hooks').exists())
+ def test_onboarding_and_public_submission(self):
+  manifest=read('server.json')
+  for variant in ['codex','codex-local']:
+   root=ROOT/'plugins'/variant
+   m=json.loads((root/'plugin.json').read_text())
+   self.assertEqual(m['version'],manifest['version'])
+   ext=m['extensions']['com.openai']; ui=ext['interface']
+   self.assertTrue((root/ext['onboardingSkill']).is_file())
+   self.assertLessEqual(len(ui['shortDescription']),30)
+   self.assertLessEqual(len(ui['displayName']),30)
+   for key in ['composerIcon','logo']:
+    icon=(root/ui[key]).read_bytes();self.assertEqual(icon[:8],b'\x89PNG\r\n\x1a\n')
+    self.assertEqual(int.from_bytes(icon[16:20],'big'),int.from_bytes(icon[20:24],'big'))
+    self.assertGreaterEqual(int.from_bytes(icon[16:20],'big'),48)
+   self.assertLessEqual(len(ui['defaultPrompt']),3)
+   self.assertTrue(all(len(p)<=128 for p in ui['defaultPrompt']))
+  public=read('plugins/codex/plugin.json')['extensions']['com.openai']
+  self.assertNotIn('hooks',public)
+  self.assertEqual(len(public['review']['test_cases']['positive']),5)
+  self.assertEqual(len(public['review']['test_cases']['negative']),3)
+  self.assertTrue(public['review']['commerce'])
+  self.assertEqual(read('plugins/codex-local/plugin.json')['extensions']['com.openai']['hooks'],'./hooks/hooks.json')
+  self.assertEqual(read('plugins/claude/.claude-plugin/plugin.json')['version'],manifest['version'])
  def test_marketplaces(self):
   for e in read('.agents/plugins/marketplace.json')['plugins']:
    self.assertTrue((ROOT/e['source']['path']/'plugin.json').exists())
