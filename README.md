@@ -1,12 +1,20 @@
 # Stacksona Memory Mesh MCP
 
-Persistent personal and shared memory for AI agents. Save useful preferences, decisions and handoffs in one authorized workspace; retrieve them in later sessions or another connected agent.
+**Give your AI agents memory that survives the conversation.**
 
-- Service: https://memory.stacksona.com
-- Remote MCP: **https://memory.stacksona.com/mcp** (Streamable HTTP, OAuth)
-- Registry name: `com.stacksona/memory`
+Memory Mesh is persistent, shared memory for AI agents. Remember preferences, project decisions and progress once, then pick up where you left off in Claude Code, Codex, ChatGPT, Cursor or another authorized MCP client.
 
-## Connect
+[Connect an agent](https://memory.stacksona.com/connect) · [Open dashboard](https://memory.stacksona.com/app) · [Pricing](https://memory.stacksona.com/pricing)
+
+Free to get started. No API key, local database, daemon or separate model required.
+
+- **Personal memory:** save and recall durable context with your Stacksona account.
+- **Shared project memory:** restore decisions and handoffs across authorized agents.
+- **Controlled access:** OAuth, workspace permissions, revision history and agent revocation.
+
+**Remote MCP:** `https://memory.stacksona.com/mcp` · Streamable HTTP · OAuth
+
+## Install in your AI client
 
 Use one connection method per client to avoid duplicate servers. Sign in with Stacksona and approve access in the client. No API key or local database.
 
@@ -21,9 +29,13 @@ Use one connection method per client to avoid duplicate servers. Sign in with St
 
 These installation instructions follow the vendors' documented formats. Live client authorization and retrieval acceptance are required before claiming verified compatibility.
 
-### Native plugins (after public release)
+### Native plugins (recommended for recurring use)
 
-Claude Code:
+Claude Code (recent versions):
+```text
+/plugin install stacksona-memory --marketplace stacksona/stacksona-memory-mesh-mcp
+```
+For older versions, use the two-step marketplace add and install commands:
 ```text
 /plugin marketplace add stacksona/stacksona-memory-mesh-mcp
 /plugin install stacksona-memory@stacksona
@@ -35,11 +47,13 @@ Codex:
 codex plugin marketplace add stacksona/stacksona-memory-mesh-mcp
 codex plugin add stacksona-memory@stacksona
 ```
-This variant includes the skill and remote MCP without hooks. In supported Codex desktop installations, choose **stacksona-memory-local** instead for optional lifecycle guidance and review/trust the hook. Do not install both. For ChatGPT plugin submission use only `plugins/codex`; it contains no lifecycle hooks.
+This variant includes guided setup, the memory skill and remote MCP without hooks. In supported Codex desktop installations, choose **stacksona-memory-local** instead for optional lifecycle guidance and review/trust the hook. Do not install both. For ChatGPT plugin submission use only `plugins/codex`; it contains no lifecycle hooks.
 
 [Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22stacksona-memory%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmemory.stacksona.com%2Fmcp%22%7D) (supported desktop clients; review the server before authorizing).
 
-## First memory
+## Save and recall your first memory
+
+After installation, run the setup skill where supported, or use these prompts.
 
 1. Ask: "Connect to Memory Mesh and discover my personal workspace."
 2. Ask: "Save the preference that I prefer project reports with a concise summary, tasks, and blockers."
@@ -47,6 +61,15 @@ This variant includes the skill and remote MCP without hooks. In supported Codex
 4. Optionally authorize a second agent and retrieve the same key.
 
 The [memory skill](skills/memory-mesh/SKILL.md) defines scope, deduplication, revisions and safe capture. For clients without plugin skills, add its instructions to that client's supported personal instructions or ask it to use the skill manually.
+
+## Why use Memory Mesh?
+
+| Use case | Example prompt |
+|---|---|
+| Personalization | Remember that I prefer concise project reports with tasks and blockers. |
+| Project continuity | Recall the decisions we made about the release before we start. |
+| Cross-agent handoff | Save a short handoff with completed work, blockers and next steps. |
+| Restore context | Retrieve the handoff my other authorized agent saved for this project. |
 
 ## Optional session guidance
 
@@ -62,6 +85,6 @@ See [automatic memory controls](docs/automatic-memory.md). Hooks provide local s
 
 [Security](SECURITY.md) · [Examples](docs/examples.md) · [Release verification](docs/release.md) · [Contributing](CONTRIBUTING.md)
 
-This repository is public integration code only; the hosted service is separate.
+The MIT license covers integration code and documentation only. The hosted service is separate; Stacksona names and logo remain Stacksona trademarks.
 
 mcp-name: com.stacksona/memory

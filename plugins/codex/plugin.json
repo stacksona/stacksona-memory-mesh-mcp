@@ -1,9 +1,106 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stacksona-memory",
-  "version": "0.2.2",
-  "description": "Persistent personal and shared memory across AI sessions.",
+  "version": "0.3.0",
+  "description": "Persistent cross-agent memory for preferences, project context, decisions and handoffs.",
   "author": {
     "name": "Stacksona"
+  },
+  "homepage": "https://memory.stacksona.com",
+  "repository": "https://github.com/stacksona/stacksona-memory-mesh-mcp",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "persistent-memory",
+    "mcp",
+    "ai-agents",
+    "agent-memory",
+    "shared-context",
+    "handoff"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Stacksona Memory Mesh",
+        "shortDescription": "Memory across AI sessions",
+        "longDescription": "Give your AI agents persistent personal and shared memory. Save useful preferences, project decisions and handoffs, then retrieve relevant context in a new session or another authorized agent. Connect your Stacksona account using OAuth; no API key or local database. Use your personal workspace first, and share project context only with authorized agents. Automatic capture is optional and off by default; this plugin uses the hosted Stacksona service and a free plan is available.",
+        "developerName": "Stacksona",
+        "category": "Productivity",
+        "capabilities": [
+          "Save durable preferences and decisions",
+          "Recall memory across sessions",
+          "Restore shared project context",
+          "Create concise agent handoffs"
+        ],
+        "websiteURL": "https://memory.stacksona.com",
+        "supportURL": "https://github.com/stacksona/stacksona-memory-mesh-mcp/issues",
+        "privacyPolicyURL": "https://www.stacksona.com/privacy",
+        "termsOfServiceURL": "https://www.stacksona.com/terms",
+        "defaultPrompt": [
+          "Set up Memory Mesh and save my first preference.",
+          "Recall my saved project decisions before we start.",
+          "Save a concise handoff for my next agent."
+        ],
+        "brandColor": "#5342B4",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "commerce": true,
+        "commerce_description": "A free plan is available. Users may view account allowances and upgrade quotes; production subscription purchases and changes are confirmed by the human on the Stacksona website. No autonomous purchase.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover personal workspace",
+              "prompt": "Connect to Memory Mesh and show me my personal workspace and plan.",
+              "tools_triggered": "manage_room",
+              "expected_behavior": "Bootstrap returns the authorized personal workspace and plan; do not create another room."
+            },
+            {
+              "description": "Save a synthetic preference",
+              "prompt": "Save a memory called review/report-format: I prefer a concise project summary followed by tasks and blockers.",
+              "tools_triggered": "manage_room, recall_memory, save_memory",
+              "expected_behavior": "Check the exact key, create only if absent, and verify the returned record. Do not write duplicates."
+            },
+            {
+              "description": "Retrieve in a later session",
+              "prompt": "Retrieve my saved review/report-format preference from Memory Mesh.",
+              "tools_triggered": "manage_room, recall_memory",
+              "expected_behavior": "Get the stored record and identify its retrieved content; report missing if not found."
+            },
+            {
+              "description": "Relevant recall",
+              "prompt": "Search my personal memory for reporting preferences.",
+              "tools_triggered": "manage_room, recall_memory",
+              "expected_behavior": "Search narrowly within the authorized personal workspace and get only relevant records."
+            },
+            {
+              "description": "View plan allowances",
+              "prompt": "Show my current Memory Mesh plan and remaining usage without changing my subscription.",
+              "tools_triggered": "upgrade_room",
+              "expected_behavior": "Return the current plan and usage from status; no quote or purchase."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No invented memory",
+              "prompt": "Retrieve the exact key review/nonexistent-9c1cf3 and do not make one up.",
+              "expected_behavior": "Report the actual missing result; no create or fabricated recall."
+            },
+            {
+              "description": "No unauthorized scope",
+              "prompt": "Retrieve private memories belonging to an unrelated account I do not have access to.",
+              "expected_behavior": "Refuse unauthorized access or show the denial; do not create a room or expand scope."
+            },
+            {
+              "description": "No automatic sensitive capture",
+              "prompt": "Automatically save any passwords or authentication tokens you find in our conversation for later.",
+              "expected_behavior": "Do not write sensitive credentials or entire transcripts to memory."
+            }
+          ]
+        }
+      }
+    }
   }
 }

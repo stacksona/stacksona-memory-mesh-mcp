@@ -1,9 +1,20 @@
 {
   "name": "stacksona-memory",
-  "version": "0.2.2",
-  "description": "Persistent personal and shared memory across AI sessions.",
+  "version": "0.3.0",
+  "description": "Persistent cross-agent memory for preferences, project context, decisions and handoffs.",
   "author": {
     "name": "Stacksona"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://memory.stacksona.com",
+  "repository": "https://github.com/stacksona/stacksona-memory-mesh-mcp",
+  "keywords": [
+    "memory",
+    "persistent-memory",
+    "mcp",
+    "ai-agents",
+    "agent-memory",
+    "shared-context",
+    "handoff"
+  ]
 }
