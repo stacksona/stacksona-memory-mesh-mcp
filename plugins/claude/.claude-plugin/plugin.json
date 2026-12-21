@@ -1,6 +1,6 @@
 {
   "name": "stacksona-memory",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Persistent cross-agent memory for preferences, project context, decisions and handoffs.",
   "author": {
     "name": "Stacksona"
@@ -16,5 +16,10 @@
     "agent-memory",
     "shared-context",
     "handoff"
-  ]
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://memory.stacksona.com/connect",
+  "supportUrl": "https://github.com/stacksona/stacksona-memory-mesh-mcp/issues",
+  "privacyPolicyUrl": "https://www.stacksona.com/privacy",
+  "termsOfServiceUrl": "https://www.stacksona.com/terms"
 }
