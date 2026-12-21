@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stacksona-memory-local",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Persistent cross-agent memory for preferences, project context, decisions and handoffs.",
   "author": {
     "name": "Stacksona"

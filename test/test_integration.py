@@ -40,6 +40,16 @@ class Tests(unittest.TestCase):
   self.assertTrue(public['review']['commerce'])
   self.assertEqual(read('plugins/codex-local/plugin.json')['extensions']['com.openai']['hooks'],'./hooks/hooks.json')
   self.assertEqual(read('plugins/claude/.claude-plugin/plugin.json')['version'],manifest['version'])
+ def test_brand_icon_consistency(self):
+  icon=(ROOT/'plugins/codex/assets/icon.png').read_bytes()
+  self.assertEqual(icon[:8],b'\x89PNG\r\n\x1a\n')
+  self.assertEqual(int.from_bytes(icon[16:20],'big'),512)
+  self.assertEqual(int.from_bytes(icon[20:24],'big'),512)
+  for variant in ['claude','codex-local']:
+   self.assertEqual((ROOT/'plugins'/variant/'assets/icon.png').read_bytes(),icon)
+  claude=read('plugins/claude/.claude-plugin/plugin.json')
+  self.assertEqual(claude['icon'],'./assets/icon.png')
+  self.assertEqual(read('server.json')['icons'],[{'src':'https://raw.githubusercontent.com/stacksona/stacksona-memory-mesh-mcp/main/plugins/codex/assets/icon.png','mimeType':'image/png','sizes':['512x512']}])
  def test_submission_package(self):
   with tempfile.TemporaryDirectory() as directory:
    temp=pathlib.Path(directory)

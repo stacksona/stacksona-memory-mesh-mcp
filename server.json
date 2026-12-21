@@ -3,7 +3,7 @@
   "name": "com.stacksona/memory",
   "title": "Stacksona Memory Mesh",
   "description": "Persistent AI agent memory: recall preferences, project context and handoffs across sessions.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "websiteUrl": "https://memory.stacksona.com",
   "repository": {
     "url": "https://github.com/stacksona/stacksona-memory-mesh-mcp",
@@ -13,6 +13,15 @@
     {
       "type": "streamable-http",
       "url": "https://memory.stacksona.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/stacksona/stacksona-memory-mesh-mcp/main/plugins/codex/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }
