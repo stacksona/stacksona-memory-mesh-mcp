@@ -23,7 +23,7 @@ Use one connection method per client to avoid duplicate servers. Sign in with St
 | Claude Code | `claude mcp add --transport http --scope user stacksona-memory https://memory.stacksona.com/mcp`; then open `/mcp` to authenticate. |
 | Codex CLI | `codex mcp add stacksona-memory --url https://memory.stacksona.com/mcp` then `codex mcp login stacksona-memory`. |
 | ChatGPT | Plugins → + → Add custom MCP server; paste endpoint, select OAuth, create and authorize. Availability depends on workspace/account. |
-| Cursor | Settings → MCP → add remote server; merge [configuration](config/cursor.json) into user MCP settings and authenticate. |
+| Cursor | [Add to Cursor](https://cursor.com/install-mcp?name=stacksona-memory&config=eyJ1cmwiOiJodHRwczovL21lbW9yeS5zdGFja3NvbmEuY29tL21jcCJ9) or merge [configuration](config/cursor.json) into user MCP settings, then authorize. |
 | VS Code | Chat: Open Customizations → MCP Servers → Add Server → HTTP; enter endpoint, choose personal/global or project scope, then authenticate. |
 | Other MCP clients | Add the endpoint using Streamable HTTP and OAuth with dynamic client registration and PKCE. |
 
@@ -53,7 +53,7 @@ This variant includes guided setup, the memory skill and remote MCP without hook
 
 ## Save and recall your first memory
 
-After installation, run the setup skill where supported, or use these prompts.
+After installation, ask your agent to run the bundled `get-started` skill where supported, or use these prompts.
 
 1. Ask: "Connect to Memory Mesh and discover my personal workspace."
 2. Ask: "Save the preference that I prefer project reports with a concise summary, tasks, and blockers."
@@ -74,6 +74,13 @@ The [memory skill](skills/memory-mesh/SKILL.md) defines scope, deduplication, re
 ## Optional session guidance
 
 See [automatic memory controls](docs/automatic-memory.md). Hooks provide local session instructions; the agent calls its existing authorized tools. No transcript upload, daemon, API key, additional model or background capture. Trusted lifecycle hooks request relevant recall by default; disable it with MEMORY_MESH_RECALL=0 or pause both behaviors with MEMORY_MESH_PAUSE=1. Automatic capture is off unless you explicitly opt in. Hooks are not a guarantee of tool use.
+
+## Troubleshooting
+
+- **Authorization required:** open the client’s MCP connection settings, complete Stacksona sign-in, and allow access. Never paste an OAuth token into chat.
+- **Memory not found:** confirm that the agent is connected to the same Stacksona account and personal or selected project workspace. Ask it to retrieve the exact saved key.
+- **Duplicate server:** keep only one Memory Mesh connection method in each client. Removing a local configuration does not revoke its account access.
+- **Usage limit or permissions:** check [your account](https://memory.stacksona.com/app). The agent should stop on a denial rather than retrying repeatedly.
 
 ## Disconnect and uninstall
 
