@@ -1,4 +1,5 @@
-import json, pathlib, subprocess, sys, unittest, os
+import json, pathlib, subprocess, sys, unittest, os, tempfile, zipfile, re, base64, urllib.parse, shutil
+from scripts.build_submission import build, FILES
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 URL='https://memory.stacksona.com/mcp'
 def read(p): return json.loads((ROOT/p).read_text())
@@ -39,6 +40,31 @@ class Tests(unittest.TestCase):
   self.assertTrue(public['review']['commerce'])
   self.assertEqual(read('plugins/codex-local/plugin.json')['extensions']['com.openai']['hooks'],'./hooks/hooks.json')
   self.assertEqual(read('plugins/claude/.claude-plugin/plugin.json')['version'],manifest['version'])
+ def test_submission_package(self):
+  with tempfile.TemporaryDirectory() as directory:
+   temp=pathlib.Path(directory)
+   one=temp/'one.zip'; two=temp/'two.zip'
+   build(one); build(two)
+   self.assertEqual(one.read_bytes(),two.read_bytes())
+   with zipfile.ZipFile(one) as z:
+    self.assertEqual(set(z.namelist()),set(FILES))
+    self.assertEqual(json.loads(z.read('mcp.json'))['mcpServers']['stacksona-memory']['url'],URL)
+    self.assertIsNone(z.testzip())
+   copy=temp/'copy'; shutil.copytree(ROOT/'plugins/codex',copy)
+   (copy/'.env').write_text('synthetic-secret')
+   with self.assertRaises(ValueError): build(temp/'bad.zip',copy)
+   (copy/'.env').unlink()
+   (copy/'plugin.json').unlink()
+   (copy/'plugin.json').symlink_to(ROOT/'plugins/codex/plugin.json')
+   with self.assertRaises(ValueError): build(temp/'bad.zip',copy)
+ def test_native_install_links(self):
+  text=(ROOT/'README.md').read_text()
+  cursor=re.search(r'https://cursor\.com/install-mcp\?[^)]+',text).group()
+  params=urllib.parse.parse_qs(urllib.parse.urlsplit(cursor).query)
+  self.assertEqual(params['name'],['stacksona-memory'])
+  self.assertEqual(json.loads(base64.b64decode(params['config'][0])),{'url':URL})
+  vscode=re.search(r'vscode:mcp/install\?([^)]*)',text).group(1)
+  self.assertEqual(json.loads(urllib.parse.unquote(vscode)),{'name':'stacksona-memory','type':'http','url':URL})
  def test_marketplaces(self):
   for e in read('.agents/plugins/marketplace.json')['plugins']:
    self.assertTrue((ROOT/e['source']['path']/'plugin.json').exists())

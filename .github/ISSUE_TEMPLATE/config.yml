@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Account and agent management
+    url: https://memory.stacksona.com/app
+    about: Manage your account, plan, memories and authorized agents.
+  - name: Private security reports
+    url: https://www.stacksona.com/
+    about: Contact Stacksona privately. Do not post security vulnerabilities or credentials in public issues.
