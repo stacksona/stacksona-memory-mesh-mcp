@@ -49,7 +49,7 @@ class Tests(unittest.TestCase):
    self.assertEqual((ROOT/'plugins'/variant/'assets/icon.png').read_bytes(),icon)
   claude=read('plugins/claude/.claude-plugin/plugin.json')
   self.assertEqual(claude['icon'],'./assets/icon.png')
-  self.assertEqual(read('server.json')['icons'],[{'src':'https://raw.githubusercontent.com/stacksona/stacksona-memory-mesh-mcp/main/plugins/codex/assets/icon.png','mimeType':'image/png','sizes':['512x512']}])
+  self.assertEqual(read('server.json')['icons'],[{'src':'https://connect.stacksona.com/favicon.png','mimeType':'image/png'}])
  def test_submission_package(self):
   with tempfile.TemporaryDirectory() as directory:
    temp=pathlib.Path(directory)
