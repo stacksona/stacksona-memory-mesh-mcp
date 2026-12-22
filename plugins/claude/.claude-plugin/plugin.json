@@ -1,6 +1,6 @@
 {
   "name": "stacksona-memory",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Persistent cross-agent memory for preferences, project context, decisions and handoffs.",
   "author": {
     "name": "Stacksona"
