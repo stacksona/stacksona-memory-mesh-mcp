@@ -25,6 +25,14 @@ Sign in with Stacksona and authorize one connection per client.
 | VS Code | Chat: Open Customizations → MCP Servers → Add Server → HTTP; enter endpoint, choose personal/global or project scope, then authenticate. |
 | Other MCP clients | Add the endpoint using Streamable HTTP and OAuth with dynamic client registration and PKCE. |
 
+### Choose the right sign-in path
+
+- **Desktop app or local CLI:** start sign-in from the app and complete consent in a browser on that computer. Leave the app open. A temporary loopback callback belongs to the local client.
+- **Remote CLI, SSH or development container:** your laptop’s localhost points at your laptop, not the remote process. On Codex versions that list `--no-browser` in `codex mcp login --help`, run `codex mcp login stacksona-memory --no-browser`. Complete consent and enter the returned callback URL **only into the original, trusted CLI**. If you use a custom callback instead, configure a client-owned HTTPS callback that routes to that session and matches the registered redirect. See the [Codex configuration reference](https://developers.openai.com/codex/config-reference/).
+- **Hosted app or agent:** use its remote MCP connection screen with the Mesh endpoint and OAuth. Let it supply its registered public HTTPS callback. Do not replace it with localhost, a private IP or a third-party redirect service. If the host cannot complete that flow, choose another supported client above.
+
+An open consent page is not proof of connection. Return to the app, confirm it lists the Mesh tools, then try a save and retrieval. Keep tokens, codes and callback URLs out of chat, support requests and memory records.
+
 ### Native plugins (recommended for recurring use)
 
 Claude Code (recent versions):
@@ -52,9 +60,11 @@ This variant includes guided setup, the memory skill and remote MCP without hook
 After installation, ask your agent to run the bundled `get-started` skill where supported, or use these prompts.
 
 1. Ask: "Connect to Memory Mesh and discover my personal workspace."
-2. Ask: "Save the preference that I prefer project reports with a concise summary, tasks, and blockers."
-3. Open a new session and ask: "Retrieve my saved project reporting preference from Memory Mesh."
-4. Optionally authorize a second agent and retrieve the same key.
+2. Ask: "In Memory Mesh, save this preference in my personal workspace under preferences/project-updates: I like project updates to start with the next action."
+3. In a fresh chat, ask: "Use Memory Mesh to look up preferences/project-updates, open the saved record, and tell me the preference."
+4. Connect a second AI app with the same account. Ask it to open that same record by key. If you saved a different first record, use that key instead.
+
+Check your [dashboard](https://memory.stacksona.com/app) or [setup guide](https://memory.stacksona.com/connect) for server-verified progress. Opening the guide or writing something by hand in the dashboard is not an agent save. A fresh chat may reuse an existing grant; it is not proof that a second agent retrieved your record.
 
 The [memory skill](skills/memory-mesh/SKILL.md) defines scope, deduplication, revisions and safe capture. For clients without plugin skills, add its instructions to that client's supported personal instructions or ask it to use the skill manually.
 
